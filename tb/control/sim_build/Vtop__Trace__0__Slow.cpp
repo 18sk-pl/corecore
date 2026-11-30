@@ -20,17 +20,21 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__0(Vtop___024root* vlSelf,
     tracep->declBus(c+5,0,"imm_source",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 1,0);
     tracep->declBit(c+6,0,"mem_write",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
     tracep->declBit(c+7,0,"reg_write",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
+    tracep->declBit(c+8,0,"alu_source",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
+    tracep->declBit(c+9,0,"write_back_source",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
     tracep->popPrefix();
     tracep->pushPrefix("control", VerilatedTracePrefixType::SCOPE_MODULE);
-    tracep->declBus(c+8,0,"op",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 6,0);
-    tracep->declBus(c+9,0,"func3",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 2,0);
-    tracep->declBus(c+10,0,"func7",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 6,0);
-    tracep->declBit(c+11,0,"alu_zero",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
-    tracep->declBus(c+12,0,"alu_control",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 2,0);
-    tracep->declBus(c+13,0,"imm_source",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 1,0);
-    tracep->declBit(c+14,0,"mem_write",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
-    tracep->declBit(c+15,0,"reg_write",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
-    tracep->declBus(c+16,0,"alu_op",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, false,-1, 1,0);
+    tracep->declBus(c+10,0,"op",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 6,0);
+    tracep->declBus(c+11,0,"func3",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 2,0);
+    tracep->declBus(c+12,0,"func7",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 6,0);
+    tracep->declBit(c+13,0,"alu_zero",-1, VerilatedTraceSigDirection::INPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
+    tracep->declBus(c+14,0,"alu_control",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 2,0);
+    tracep->declBus(c+15,0,"imm_source",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1, 1,0);
+    tracep->declBit(c+16,0,"mem_write",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
+    tracep->declBit(c+17,0,"reg_write",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
+    tracep->declBit(c+18,0,"alu_source",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
+    tracep->declBit(c+19,0,"write_back_source",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, false,-1);
+    tracep->declBus(c+20,0,"alu_op",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::VAR, VerilatedTraceSigType::LOGIC, false,-1, 1,0);
     tracep->popPrefix();
 }
 
@@ -89,13 +93,17 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
     bufp->fullCData(oldp+5,(vlSelfRef.imm_source),2);
     bufp->fullBit(oldp+6,(vlSelfRef.mem_write));
     bufp->fullBit(oldp+7,(vlSelfRef.reg_write));
-    bufp->fullCData(oldp+8,(vlSelfRef.control__DOT__op),7);
-    bufp->fullCData(oldp+9,(vlSelfRef.control__DOT__func3),3);
-    bufp->fullCData(oldp+10,(vlSelfRef.control__DOT__func7),7);
-    bufp->fullBit(oldp+11,(vlSelfRef.control__DOT__alu_zero));
-    bufp->fullCData(oldp+12,(vlSelfRef.control__DOT__alu_control),3);
-    bufp->fullCData(oldp+13,(vlSelfRef.control__DOT__imm_source),2);
-    bufp->fullBit(oldp+14,(vlSelfRef.control__DOT__mem_write));
-    bufp->fullBit(oldp+15,(vlSelfRef.control__DOT__reg_write));
-    bufp->fullCData(oldp+16,(vlSelfRef.control__DOT__alu_op),2);
+    bufp->fullBit(oldp+8,(vlSelfRef.alu_source));
+    bufp->fullBit(oldp+9,(vlSelfRef.write_back_source));
+    bufp->fullCData(oldp+10,(vlSelfRef.control__DOT__op),7);
+    bufp->fullCData(oldp+11,(vlSelfRef.control__DOT__func3),3);
+    bufp->fullCData(oldp+12,(vlSelfRef.control__DOT__func7),7);
+    bufp->fullBit(oldp+13,(vlSelfRef.control__DOT__alu_zero));
+    bufp->fullCData(oldp+14,(vlSelfRef.control__DOT__alu_control),3);
+    bufp->fullCData(oldp+15,(vlSelfRef.control__DOT__imm_source),2);
+    bufp->fullBit(oldp+16,(vlSelfRef.control__DOT__mem_write));
+    bufp->fullBit(oldp+17,(vlSelfRef.control__DOT__reg_write));
+    bufp->fullBit(oldp+18,(vlSelfRef.control__DOT__alu_source));
+    bufp->fullBit(oldp+19,(vlSelfRef.control__DOT__write_back_source));
+    bufp->fullCData(oldp+20,(vlSelfRef.control__DOT__alu_op),2);
 }

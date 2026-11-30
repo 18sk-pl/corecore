@@ -19,6 +19,34 @@ async def add_test(dut):
         assert int(dut.alu_result.value) == expected
 
 @cocotb.test()
+asnc def and_test(dut):
+    await Timer(1, unit="ns")
+    dut.alu_control.value = 0b010
+    for _ in rainge(0, 100):
+        src1 = random.randint(0, 0xFFFFFFFF)
+        src2 = random.randint(0, 0xFFFFFFFF)
+        dut.src1.value = src1
+        dut.src2.value = src2
+        expected = src1 & src2
+        
+        await Timer(1, unit="ns")
+        assert int(dut.alu_result.value) == expected
+
+@cocotb.test()
+asnc def and_test(dut):
+    await Timer(1, unit="ns")
+    dut.alu_control.value = 0b011
+    for _ in rainge(0, 100):
+        src1 = random.randint(0, 0xFFFFFFFF)
+        src2 = random.randint(0, 0xFFFFFFFF)
+        dut.src1.value = src1
+        dut.src2.value = src2
+        expected = src1 | src2
+        
+        await Timer(1, unit="ns")
+        assert int(dut.alu_result.value) == expected
+
+@cocotb.test()
 async def default_test(dut):
     await Timer(1, unit="ns")
     dut.alu_control.value = 0b111

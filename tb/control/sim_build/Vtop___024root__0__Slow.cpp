@@ -10,24 +10,10 @@ VL_ATTR_COLD void Vtop___024root___eval_static(Vtop___024root* vlSelf) {
     auto& vlSelfRef = std::ref(*vlSelf).get();
 }
 
-VL_ATTR_COLD void Vtop___024root___eval_initial__TOP(Vtop___024root* vlSelf);
-
 VL_ATTR_COLD void Vtop___024root___eval_initial(Vtop___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_initial\n"); );
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
-    // Body
-    Vtop___024root___eval_initial__TOP(vlSelf);
-}
-
-VL_ATTR_COLD void Vtop___024root___eval_initial__TOP(Vtop___024root* vlSelf) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_initial__TOP\n"); );
-    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    auto& vlSelfRef = std::ref(*vlSelf).get();
-    // Body
-    vlSelfRef.control__DOT__imm_source = 0U;
-    vlSelfRef.control__DOT__mem_write = 0U;
-    vlSelfRef.control__DOT__alu_op = 0U;
 }
 
 VL_ATTR_COLD void Vtop___024root___eval_final(Vtop___024root* vlSelf) {
@@ -164,6 +150,8 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->imm_source = VL_SCOPED_RAND_RESET_I(2, __VscopeHash, 10065145166371004188ull);
     vlSelf->mem_write = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 11468839172742666876ull);
     vlSelf->reg_write = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 12827810274228629793ull);
+    vlSelf->alu_source = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 15377102592057122748ull);
+    vlSelf->write_back_source = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1858231933752668070ull);
     vlSelf->control__DOT__op = VL_SCOPED_RAND_RESET_I(7, __VscopeHash, 10091991400898876186ull);
     vlSelf->control__DOT__func3 = VL_SCOPED_RAND_RESET_I(3, __VscopeHash, 2913317379052310580ull);
     vlSelf->control__DOT__func7 = VL_SCOPED_RAND_RESET_I(7, __VscopeHash, 18400458879092405231ull);
@@ -172,6 +160,8 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->control__DOT__imm_source = VL_SCOPED_RAND_RESET_I(2, __VscopeHash, 4179647577975631839ull);
     vlSelf->control__DOT__mem_write = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 15837600266890739578ull);
     vlSelf->control__DOT__reg_write = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 4172781194734883387ull);
+    vlSelf->control__DOT__alu_source = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10112234427487483849ull);
+    vlSelf->control__DOT__write_back_source = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 4065889845780847506ull);
     vlSelf->control__DOT__alu_op = VL_SCOPED_RAND_RESET_I(2, __VscopeHash, 2167531295479129457ull);
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
         vlSelf->__VstlTriggered[__Vi0] = 0;

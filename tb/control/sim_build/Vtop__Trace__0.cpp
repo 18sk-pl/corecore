@@ -30,15 +30,19 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
     bufp->chgCData(oldp+5,(vlSelfRef.imm_source),2);
     bufp->chgBit(oldp+6,(vlSelfRef.mem_write));
     bufp->chgBit(oldp+7,(vlSelfRef.reg_write));
-    bufp->chgCData(oldp+8,(vlSelfRef.control__DOT__op),7);
-    bufp->chgCData(oldp+9,(vlSelfRef.control__DOT__func3),3);
-    bufp->chgCData(oldp+10,(vlSelfRef.control__DOT__func7),7);
-    bufp->chgBit(oldp+11,(vlSelfRef.control__DOT__alu_zero));
-    bufp->chgCData(oldp+12,(vlSelfRef.control__DOT__alu_control),3);
-    bufp->chgCData(oldp+13,(vlSelfRef.control__DOT__imm_source),2);
-    bufp->chgBit(oldp+14,(vlSelfRef.control__DOT__mem_write));
-    bufp->chgBit(oldp+15,(vlSelfRef.control__DOT__reg_write));
-    bufp->chgCData(oldp+16,(vlSelfRef.control__DOT__alu_op),2);
+    bufp->chgBit(oldp+8,(vlSelfRef.alu_source));
+    bufp->chgBit(oldp+9,(vlSelfRef.write_back_source));
+    bufp->chgCData(oldp+10,(vlSelfRef.control__DOT__op),7);
+    bufp->chgCData(oldp+11,(vlSelfRef.control__DOT__func3),3);
+    bufp->chgCData(oldp+12,(vlSelfRef.control__DOT__func7),7);
+    bufp->chgBit(oldp+13,(vlSelfRef.control__DOT__alu_zero));
+    bufp->chgCData(oldp+14,(vlSelfRef.control__DOT__alu_control),3);
+    bufp->chgCData(oldp+15,(vlSelfRef.control__DOT__imm_source),2);
+    bufp->chgBit(oldp+16,(vlSelfRef.control__DOT__mem_write));
+    bufp->chgBit(oldp+17,(vlSelfRef.control__DOT__reg_write));
+    bufp->chgBit(oldp+18,(vlSelfRef.control__DOT__alu_source));
+    bufp->chgBit(oldp+19,(vlSelfRef.control__DOT__write_back_source));
+    bufp->chgCData(oldp+20,(vlSelfRef.control__DOT__alu_op),2);
 }
 
 void Vtop___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {

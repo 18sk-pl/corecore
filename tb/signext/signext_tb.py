@@ -5,7 +5,7 @@ import random
 import numpy as np
 
 @cocotb.test()
-async def random_write_read_test(dut):
+async def random_iwrite_read_test(dut):
      # test positive imm = 123 with source = 0
      imm = 0b000001111011 # 123
      imm <<= 13 
@@ -34,7 +34,35 @@ async def random_write_read_test(dut):
      await Timer(1, unit="ns")
      assert dut.immediate.value == "11111111111111111111111111010110"
      # python interprets int as uint, sub 1<<32 as int to get corresponding negative
-     assert int(dut.immediate.value) - (1 << 32) == -42
-     
+     assert dut.immediate.value.to_signed() == -42
+
+@cocotb.test()
+async def random_swrite_read_test(dut):
+    # 100 random values
+    for _ in range(100):
+        # pos
+        await Timer(100, unit="ns")
+        imm = random.randint(0,0b01111111111)
+        imm_11_5 = imm >> 5
+        imm_4_0 = imm & 0b000000011111
+        raw_data = (imm_11_5 << 18) | (imm_4_0)
+        source = 0b01
+        dut.raw_src.value = raw_data
+        dut.imm_source.value = source
+        await Timer(1, unit="ns")
+        assert dut.immediate.value.to_signed() == imm
+        
+        # negative
+        imm = random.randint(0b100000000000,0b111111111111) - (1 << 12)
+        imm_11_5 = imm >> 5
+        imm_4_0 = imm & 0b000000011111
+        raw_data = (imm_11_5 << 18) | (imm_4_0)
+        source = 0b01
+        await Timer(1, unit="ns")
+        dut.raw_src.value = raw_data
+        dut.imm_source.value = source
+        await Timer(1, unit="ns")
+        assert dut.immediate.value.to_signed() == imm
+
 
 

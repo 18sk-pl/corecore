@@ -36,11 +36,21 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
     // Body
     vlSelfRef.signext__DOT__imm_source = vlSelfRef.imm_source;
     vlSelfRef.signext__DOT__raw_src = vlSelfRef.raw_src;
-    vlSelfRef.signext__DOT__gathered_imm = ((0U == (IData)(vlSelfRef.signext__DOT__imm_source))
-                                             ? (0x00000fffU 
-                                                & (vlSelfRef.signext__DOT__raw_src 
-                                                   >> 0x0000000dU))
-                                             : 0U);
+    vlSelfRef.signext__DOT__gathered_imm = (0x00000fffU 
+                                            & ((0U 
+                                                == (IData)(vlSelfRef.signext__DOT__imm_source))
+                                                ? (vlSelfRef.signext__DOT__raw_src 
+                                                   >> 0x0000000dU)
+                                                : (
+                                                   (1U 
+                                                    == (IData)(vlSelfRef.signext__DOT__imm_source))
+                                                    ? 
+                                                   ((0x00000fe0U 
+                                                     & (vlSelfRef.signext__DOT__raw_src 
+                                                        >> 0x0000000dU)) 
+                                                    | (0x0000001fU 
+                                                       & vlSelfRef.signext__DOT__raw_src))
+                                                    : 0U)));
     vlSelfRef.signext__DOT__immediate = (((- (IData)(
                                                      (1U 
                                                       & ((IData)(vlSelfRef.signext__DOT__gathered_imm) 

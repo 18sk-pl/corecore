@@ -22,6 +22,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     VL_OUT8(imm_source,1,0);
     VL_OUT8(mem_write,0,0);
     VL_OUT8(reg_write,0,0);
+    VL_OUT8(alu_source,0,0);
+    VL_OUT8(write_back_source,0,0);
     CData/*6:0*/ control__DOT__op;
     CData/*2:0*/ control__DOT__func3;
     CData/*6:0*/ control__DOT__func7;
@@ -30,6 +32,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     CData/*1:0*/ control__DOT__imm_source;
     CData/*0:0*/ control__DOT__mem_write;
     CData/*0:0*/ control__DOT__reg_write;
+    CData/*0:0*/ control__DOT__alu_source;
+    CData/*0:0*/ control__DOT__write_back_source;
     CData/*1:0*/ control__DOT__alu_op;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __VstlPhaseResult;

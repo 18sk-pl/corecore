@@ -11,7 +11,7 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     , TOP{this, namep}
 {
     // Check resources
-    Verilated::stackCheck(124);
+    Verilated::stackCheck(128);
     // Setup sub module instances
     // Configure time unit / time precision
     _vm_contextp__->timeunit(-9);
@@ -28,6 +28,7 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     // Setup export functions - final: 1
     // Setup public variables
     __Vscopep_TOP->varInsert("alu_control", &(TOP.alu_control), false, VLVT_UINT8, VLVD_OUT|VLVF_PUB_RW, 0, 1 ,2,0);
+    __Vscopep_TOP->varInsert("alu_source", &(TOP.alu_source), false, VLVT_UINT8, VLVD_OUT|VLVF_PUB_RW, 0, 0);
     __Vscopep_TOP->varInsert("alu_zero", &(TOP.alu_zero), false, VLVT_UINT8, VLVD_IN|VLVF_PUB_RW, 0, 0);
     __Vscopep_TOP->varInsert("func3", &(TOP.func3), false, VLVT_UINT8, VLVD_IN|VLVF_PUB_RW, 0, 1 ,2,0);
     __Vscopep_TOP->varInsert("func7", &(TOP.func7), false, VLVT_UINT8, VLVD_IN|VLVF_PUB_RW, 0, 1 ,6,0);
@@ -35,8 +36,10 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     __Vscopep_TOP->varInsert("mem_write", &(TOP.mem_write), false, VLVT_UINT8, VLVD_OUT|VLVF_PUB_RW, 0, 0);
     __Vscopep_TOP->varInsert("op", &(TOP.op), false, VLVT_UINT8, VLVD_IN|VLVF_PUB_RW, 0, 1 ,6,0);
     __Vscopep_TOP->varInsert("reg_write", &(TOP.reg_write), false, VLVT_UINT8, VLVD_OUT|VLVF_PUB_RW, 0, 0);
+    __Vscopep_TOP->varInsert("write_back_source", &(TOP.write_back_source), false, VLVT_UINT8, VLVD_OUT|VLVF_PUB_RW, 0, 0);
     __Vscopep_control->varInsert("alu_control", &(TOP.control__DOT__alu_control), false, VLVT_UINT8, VLVD_NODIR|VLVF_PUB_RW, 0, 1 ,2,0);
     __Vscopep_control->varInsert("alu_op", &(TOP.control__DOT__alu_op), false, VLVT_UINT8, VLVD_NODIR|VLVF_PUB_RW, 0, 1 ,1,0);
+    __Vscopep_control->varInsert("alu_source", &(TOP.control__DOT__alu_source), false, VLVT_UINT8, VLVD_NODIR|VLVF_PUB_RW, 0, 0);
     __Vscopep_control->varInsert("alu_zero", &(TOP.control__DOT__alu_zero), false, VLVT_UINT8, VLVD_NODIR|VLVF_PUB_RW, 0, 0);
     __Vscopep_control->varInsert("func3", &(TOP.control__DOT__func3), false, VLVT_UINT8, VLVD_NODIR|VLVF_PUB_RW, 0, 1 ,2,0);
     __Vscopep_control->varInsert("func7", &(TOP.control__DOT__func7), false, VLVT_UINT8, VLVD_NODIR|VLVF_PUB_RW, 0, 1 ,6,0);
@@ -44,6 +47,7 @@ Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* mode
     __Vscopep_control->varInsert("mem_write", &(TOP.control__DOT__mem_write), false, VLVT_UINT8, VLVD_NODIR|VLVF_PUB_RW, 0, 0);
     __Vscopep_control->varInsert("op", &(TOP.control__DOT__op), false, VLVT_UINT8, VLVD_NODIR|VLVF_PUB_RW, 0, 1 ,6,0);
     __Vscopep_control->varInsert("reg_write", &(TOP.control__DOT__reg_write), false, VLVT_UINT8, VLVD_NODIR|VLVF_PUB_RW, 0, 0);
+    __Vscopep_control->varInsert("write_back_source", &(TOP.control__DOT__write_back_source), false, VLVT_UINT8, VLVD_NODIR|VLVF_PUB_RW, 0, 0);
 }
 
 Vtop__Syms::~Vtop__Syms() {
